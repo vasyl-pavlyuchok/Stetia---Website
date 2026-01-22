@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STETIA | Excelencia en Medicina Estética</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos del Chat Widget de n8n -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --primary: #00a8a8;
+            --primary-dark: #008a8a;
+            --primary-light: #e6f7f7;
+            --accent-gold: #c5a35d;
+            --dark: #0f172a;
+            --slate-custom: #64748b;
+
+            /* Personalización n8n */
+            --n8n-chat-primary-color: #00a8a8;
+            --n8n-chat-button-background: #00a8a8;
+            --n8n-chat-button-hover-background: #008a8a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+            color: var(--dark);
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 168, 168, 0.1);
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,168,168,0.05) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #f0fdfa, #ffffff, #fdfcfb);
+        }
+
+        .page-content {
+            display: none;
+            animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .treatment-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0, 168, 168, 0.15);
+            border-color: rgba(0, 168, 168, 0.2);
+        }
+
+        .location-card {
+            transition: all 0.5s ease;
+            height: 550px;
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+
+        .map-container-pro {
+            height: 66.6%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container-pro iframe {
+            filter: grayscale(1) contrast(1.1) brightness(1.05);
+            transition: all 0.8s ease;
+        }
+
+        .location-card:hover .map-container-pro iframe {
+            filter: grayscale(0) contrast(1) brightness(1);
+            transform: scale(1.05);
+        }
+
+        .info-container-pro {
+            height: 33.4%;
+            background: #ffffff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-premium:hover::after {
+            left: 100%;
+        }
+
+        .floating-label input:focus ~ label,
+        .floating-label input:not(:placeholder-shown) ~ label {
+            transform: translateY(-20px) scale(0.85);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="bg-blob" style="top: 10%; right: -5%;"></div>
+    <div class="bg-blob" style="top: 60%; left: -10%;"></div>
+
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-8 h-24 flex items-center justify-between">
+            <a href="javascript:void(0)" onclick="showPage('home')" class="brand text-4xl font-bold text-[#00a8a8] tracking-[0.2em]">STETIA</a>
+            
+            <div class="hidden lg:flex space-x-10 items-center">
+                <a href="javascript:void(0)" onclick="showPage('home')" class="text-xs uppercase tracking-[0.2em] font-semibold hover:text-[#00a8a8] transition-all">Inicio</a>
+                <a href="javascript:void(0)" onclick="showPage('facial')" class="text-xs uppercase tracking-[0.2em] font-semibold hover:text-[#00a8a8] transition-all">Facial</a>
+                <a href="javascript:void(0)" onclick="showPage('corporal')" class="text-xs uppercase tracking-[0.2em] font-semibold hover:text-[#00a8a8] transition-all">Corporal</a>
+                <a href="javascript:void(0)" onclick="showPage('acido')" class="text-xs uppercase tracking-[0.2em] font-semibold hover:text-[#00a8a8] transition-all text-[#00a8a8]">Ácido H.</a>
+                <a href="javascript:void(0)" onclick="showPage('sedes')" class="text-xs uppercase tracking-[0.2em] font-semibold hover:text-[#00a8a8] transition-all">Sedes</a>
+                <a href="javascript:void(0)" onclick="showPage('contacto')" class="btn-premium bg-[#00a8a8] text-white px-8 py-3 rounded-full text-xs font-bold tracking-widest shadow-lg shadow-teal-900/10">PEDIR CITA</a>
+            </div>
+            
+            <button class="lg:hidden text-slate-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PÁGINA: INICIO (HOME) -->
+    <main id="home" class="page-content active pt-24 text-left">
+        <section class="relative min-h-[85vh] flex items-center px-8 hero-gradient">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="text-left">
+                    <span class="inline-block text-[10px] font-bold tracking-[0.4em] text-teal-600 uppercase mb-4 bg-teal-50 px-4 py-1 rounded-full">Excelencia en Medicina Estética</span>
+                    <h1 class="text-7xl lg:text-8xl font-bold text-slate-900 leading-[1.05] mb-8">Belleza con <br><span class="italic text-[#00a8a8] font-normal">Propósito.</span></h1>
+                    <p class="text-lg text-slate-500 mb-12 max-w-md leading-relaxed font-light italic">Resultados que no se notan, pero que todo el mundo percibe. Redescubre tu armonía facial.</p>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <button onclick="showPage('contacto')" class="btn-premium bg-[#00a8a8] text-white px-10 py-5 rounded-2xl font-bold shadow-xl">Comenzar Cambio</button>
+                        <button onclick="showPage('facial')" class="px-10 py-5 bg-white text-slate-900 rounded-2xl font-bold border border-slate-100 shadow-sm hover:shadow-md transition-all">Ver Catálogo</button>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-[#00a8a8] rounded-[3rem] rotate-3 scale-95 opacity-5 group-hover:rotate-0 transition-transform duration-700"></div>
+                    <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=1000" class="rounded-[3rem] shadow-2xl relative z-10 transition-transform duration-700 hover:scale-[1.02]" alt="Clínica Premium">
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Luxury -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                <div>
+                    <div class="text-5xl font-bold text-[#00a8a8] mb-2">+10.000</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-bold">Pacientes Felices</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-[#00a8a8] mb-2">10+</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-bold">Años de Experiencia</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-[#00a8a8] mb-2">4</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-bold">Sedes Propias</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-[#00a8a8] mb-2">100%</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-[0.3em] font-bold">Satisfacción</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Autoridad Médica -->
+        <section class="py-32 bg-[#fdfcfb] overflow-hidden text-left">
+            <div class="max-w-7xl mx-auto px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-20">
+                    <div class="lg:w-5/12 text-left">
+                        <div class="inline-block w-12 h-[2px] bg-[#00a8a8] mb-4"></div>
+                        <h2 class="text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-4">
+                            Especialistas en <br> 
+                            <span class="text-[#00a8a8] italic font-normal">Medicina Estética.</span>
+                        </h2>
+                        <p class="text-slate-400 font-light leading-relaxed tracking-wide">La confianza nace del conocimiento científico y la experiencia clínica contrastada.</p>
+                    </div>
+                    <div class="lg:w-7/12">
+                        <div class="bg-white p-12 lg:p-20 rounded-[4rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.05)] relative text-left">
+                            <div class="absolute -top-6 -right-6 w-20 h-20 bg-white rounded-full flex items-center justify-center text-[#00a8a8] shadow-xl border border-teal-50">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                            </div>
+                            <p class="text-2xl text-slate-800 leading-relaxed mb-8 font-medium italic">
+                                "El Médico Especialista en Estética es el profesional sanitario universitario con los conocimientos y aptitudes para realizar tratamientos médico estéticos."
+                            </p>
+                            <p class="text-lg text-slate-500 leading-relaxed font-light">
+                                En STETIA, cada procedimiento es una obra de arte guiada por el rigor científico. Somos el equipo más cualificado para tratamientos sin cirugía, priorizando tu salud y una belleza auténticamente natural.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PÁGINA: FACIAL (REFORMADA) -->
+    <main id="facial" class="page-content pt-32 pb-24 text-left">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-24">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-teal-600 uppercase">Tratamientos Médicos</span>
+                <h2 class="text-6xl font-bold mt-4 text-slate-900">Escultura Facial</h2>
+                <p class="text-slate-400 mt-6 max-w-2xl mx-auto font-light">Técnicas avanzadas para rejuvenecer y armonizar el rostro sin recurrir a la cirugía invasiva.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Botox -->
+                <div class="treatment-card group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-50">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Quitar Arrugas">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Eliminación de Arrugas</h3>
+                        <p class="text-slate-400 text-sm font-light mb-6 flex-grow">Tratamiento con toxina botulínica para suavizar líneas de expresión en frente y patas de gallo.</p>
+                        <div class="flex justify-between items-center mt-auto border-t pt-4 border-slate-50">
+                            <span class="text-[#00a8a8] font-bold">Desde 299 €</span>
+                            <button onclick="showPage('contacto')" class="text-[10px] font-bold tracking-widest text-slate-900 uppercase hover:text-[#00a8a8] transition-all">Saber más →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRP -->
+                <div class="treatment-card group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-50">
+                    <div class="h-64 overflow-hidden text-left">
+                        <img src="https://images.unsplash.com/photo-1616391182219-a060c3279822?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="PRP">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow text-left">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Plasma Rico en Plaquetas</h3>
+                        <p class="text-slate-400 text-sm font-light mb-6 flex-grow text-left">Bioestimulación con factores de crecimiento propios para regenerar la calidad de la piel.</p>
+                        <div class="flex justify-between items-center mt-auto border-t pt-4 border-slate-50 text-left">
+                            <span class="text-[#00a8a8] font-bold">Consultar</span>
+                            <button onclick="showPage('contacto')" class="text-[10px] font-bold tracking-widest text-slate-900 uppercase hover:text-[#00a8a8] transition-all">Saber más →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blefaro sin cirugia -->
+                <div class="treatment-card group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-50">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Blefaroplastia">
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Blefaroplastia sin Cirugía</h3>
+                        <p class="text-slate-400 text-sm font-light mb-6 flex-grow">Corrección de párpados caídos mediante tecnología de arco eléctrico (Plexr) sin pasar por quirófano.</p>
+                        <div class="flex justify-between items-center mt-auto border-t pt-4 border-slate-50">
+                            <span class="text-[#00a8a8] font-bold">A medida</span>
+                            <button onclick="showPage('contacto')" class="text-[10px] font-bold tracking-widest text-slate-900 uppercase hover:text-[#00a8a8] transition-all">Saber más →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PÁGINA: CORPORAL (NUEVA) -->
+    <main id="corporal" class="page-content pt-32 pb-24 text-left">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-24">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-teal-600 uppercase">Bienestar Médico</span>
+                <h2 class="text-6xl font-bold mt-4 text-slate-900">Armonía Corporal</h2>
+                <p class="text-slate-400 mt-6 max-w-2xl mx-auto font-light">Diseñamos su figura mediante tratamientos médicos no invasivos con resultados visibles desde la primera sesión.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-12">
+                <!-- Mesoterapia -->
+                <div class="treatment-card group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-50 flex-row md:flex-row h-72">
+                    <div class="w-1/3 h-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519824141121-99bd060d8846?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Mesoterapia">
+                    </div>
+                    <div class="w-2/3 p-10 flex flex-col justify-center text-left">
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">Mesoterapia Lipolítica</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Eliminación de grasa localizada mediante infiltraciones de principios activos drenantes.</p>
+                        <span class="text-[#00a8a8] font-bold text-xl">Desde 80 € / sesión</span>
+                    </div>
+                </div>
+
+                <!-- Varices -->
+                <div class="treatment-card group bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-xl border border-slate-50 flex-row md:flex-row h-72">
+                    <div class="w-1/3 h-full overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Varices">
+                    </div>
+                    <div class="w-2/3 p-10 flex flex-col justify-center text-left">
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">Tratamiento de Varices</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">Eliminación de arañas vasculares y varículas mediante esclerosis médica.</p>
+                        <span class="text-[#00a8a8] font-bold text-xl">Consultar Plan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PÁGINA: ÁCIDO HIALURÓNICO (NUEVA) -->
+    <main id="acido" class="page-content pt-32 pb-24 text-left">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-24">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-teal-600 uppercase">Fillers Avanzados</span>
+                <h2 class="text-6xl font-bold mt-4 text-slate-900">Ácido Hialurónico</h2>
+                <p class="text-slate-400 mt-6 max-w-2xl mx-auto font-light">Recupere volúmenes perdidos o resalte sus mejores rasgos con el material de relleno más seguro y natural.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tratamientos rápidos de Ácido -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-50 hover:border-[#00a8a8] transition-all text-left">
+                    <h3 class="text-xl font-bold mb-2">Aumento de Labios</h3>
+                    <p class="text-slate-400 text-xs mb-6 font-light">Hidratación y volumen personalizado.</p>
+                    <div class="text-[#00a8a8] font-bold text-lg">199 €</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-50 hover:border-[#00a8a8] transition-all text-left">
+                    <h3 class="text-xl font-bold mb-2">Rinomodelación</h3>
+                    <p class="text-slate-400 text-xs mb-6 font-light">Perfilado nasal sin cirugía.</p>
+                    <div class="text-[#00a8a8] font-bold text-lg">Desde 350 €</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-50 hover:border-[#00a8a8] transition-all text-left">
+                    <h3 class="text-xl font-bold mb-2">Surco Nasogeniano</h3>
+                    <p class="text-slate-400 text-xs mb-6 font-light">Suaviza las líneas de la sonrisa.</p>
+                    <div class="text-[#00a8a8] font-bold text-lg">199 €</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-50 hover:border-[#00a8a8] transition-all text-left">
+                    <h3 class="text-xl font-bold mb-2">Relleno de Ojeras</h3>
+                    <p class="text-slate-400 text-xs mb-6 font-light">Elimina el aspecto de cansancio.</p>
+                    <div class="text-[#00a8a8] font-bold text-lg">Consultar</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PÁGINA: SEDES -->
+    <main id="sedes" class="page-content pt-32 pb-24 text-left">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="text-center mb-20">
+                <span class="text-[10px] font-bold tracking-[0.5em] text-teal-600 uppercase">Presencia Global</span>
+                <h2 class="text-6xl font-bold mt-4 text-slate-900 text-center">Nuestras Clínicas</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Sede Murcia -->
+                <div class="location-card bg-white shadow-xl hover:shadow-2xl flex flex-col text-left">
+                    <div class="map-container-pro">
+                        <iframe class="w-full h-full" src="https://maps.google.com/maps?q=Paseo%20Misionero%20Luis%20Fontes%20Servet,%2010,%20Murcia&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0"></iframe>
+                    </div>
+                    <div class="info-container-pro text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Murcia</h3>
+                        <p class="text-slate-400 text-[10px] mb-4 uppercase tracking-widest font-bold">Centro Médico Zaraiche</p>
+                        <a href="https://maps.google.com/maps?q=Paseo%20Misionero%20Luis%20Fontes%20Servet,%2010,%20Murcia" target="_blank" class="text-[#00a8a8] font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 hover:gap-4 transition-all">Ubicación <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- Sede Alicante -->
+                <div class="location-card bg-white shadow-xl hover:shadow-2xl flex flex-col text-left">
+                    <div class="map-container-pro">
+                        <iframe class="w-full h-full" src="https://maps.google.com/maps?q=Avda.%20de%20la%20Estaci%C3%B3n,%2020,%20Alicante&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0"></iframe>
+                    </div>
+                    <div class="info-container-pro text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Alicante</h3>
+                        <p class="text-slate-400 text-[10px] mb-4 uppercase tracking-widest font-bold">Clínica Ibáñez</p>
+                        <a href="https://maps.google.com/maps?q=Avda.%20de%20la%20Estaci%C3%B3n,%2020,%20Alicante" target="_blank" class="text-[#00a8a8] font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 hover:gap-4 transition-all">Ubicación <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- Sede Elche -->
+                <div class="location-card bg-white shadow-xl hover:shadow-2xl flex flex-col text-left">
+                    <div class="map-container-pro">
+                        <iframe class="w-full h-full" src="https://maps.google.com/maps?q=Calle%20Crist%C3%B3bal%20Sanz,%2059,%20Elche&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0"></iframe>
+                    </div>
+                    <div class="info-container-pro text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Elche</h3>
+                        <p class="text-slate-400 text-[10px] mb-4 uppercase tracking-widest font-bold">Centro Elche</p>
+                        <a href="https://maps.google.com/maps?q=Calle%20Crist%C3%B3bal%20Sanz,%2059,%20Elche" target="_blank" class="text-[#00a8a8] font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 hover:gap-4 transition-all">Ubicación <span>→</span></a>
+                    </div>
+                </div>
+
+                <!-- Sede Orihuela -->
+                <div class="location-card bg-white shadow-xl hover:shadow-2xl flex flex-col text-left">
+                    <div class="map-container-pro">
+                        <iframe class="w-full h-full" src="https://maps.google.com/maps?q=Calle%20Oriolanos%20Ausentes,%20Orihuela&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0"></iframe>
+                    </div>
+                    <div class="info-container-pro text-left">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 text-left">Orihuela</h3>
+                        <p class="text-slate-400 text-[10px] mb-4 uppercase tracking-widest font-bold">One Sport Center</p>
+                        <a href="https://maps.google.com/maps?q=Calle%20Oriolanos%20Ausentes,%20Orihuela" target="_blank" class="text-[#00a8a8] font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 hover:gap-4 transition-all">Ubicación <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PÁGINA: CONTACTO -->
+    <main id="contacto" class="page-content pt-32 pb-24 text-left">
+        <div class="max-w-4xl mx-auto px-8">
+            <div class="bg-white rounded-[3rem] shadow-2xl p-16 relative overflow-hidden border border-slate-50 text-left">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-teal-50/30 rounded-bl-full -mr-20 -mt-20"></div>
+                <h2 class="text-5xl font-bold text-slate-900 mb-4 text-left">Agende su consulta.</h2>
+                <p class="text-slate-400 mb-12 text-left font-light tracking-wide">La belleza personalizada comienza con un diagnóstico médico preciso.</p>
+                <form class="space-y-10 text-left" onsubmit="event.preventDefault(); alert('Solicitud enviada.');">
+                    <div class="grid md:grid-cols-2 gap-10 text-left">
+                        <div class="relative floating-label text-left">
+                            <input type="text" placeholder=" " class="w-full border-b border-slate-200 py-3 outline-none focus:border-[#00a8a8] transition-colors bg-transparent text-left font-medium" required>
+                            <label class="absolute left-0 top-3 text-slate-400 pointer-events-none transition-all uppercase text-[10px] tracking-widest font-bold">Nombre Completo</label>
+                        </div>
+                        <div class="relative floating-label text-left">
+                            <input type="tel" placeholder=" " class="w-full border-b border-slate-200 py-3 outline-none focus:border-[#00a8a8] transition-colors bg-transparent text-left font-medium" required>
+                            <label class="absolute left-0 top-3 text-slate-400 pointer-events-none transition-all uppercase text-[10px] tracking-widest font-bold">Teléfono</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-premium w-full py-6 bg-[#00a8a8] text-white rounded-2xl font-bold text-sm tracking-[0.3em] shadow-xl hover:shadow-teal-900/20 text-center uppercase">Confirmar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Luxury -->
+    <footer class="bg-slate-900 text-white py-16 px-8 text-left">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-4 gap-20 text-left">
+            <div class="lg:col-span-2 text-left">
+                <div class="brand text-4xl font-bold text-[#00a8a8] tracking-[0.3em] mb-8 text-left uppercase">STETIA</div>
+                <p class="text-slate-400 text-sm leading-relaxed font-light text-left max-w-md">Líderes en medicina estética avanzada. Ciencia y arte unidos para realzar su esencia natural.</p>
+                <div class="flex space-x-6 mt-8">
+                    <a href="#" class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-[#00a8a8] hover:border-[#00a8a8] transition-all"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                    <a href="https://www.facebook.com/stetiatratamientos/" target="_blank" class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-[#00a8a8] hover:border-[#00a8a8] transition-all"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978 1.602 0 2.441.117 2.841.172v3.357l-2.039.001c-1.979 0-2.353.939-2.353 2.309v1.719h4.274l-.553 3.666h-3.721v7.98H9.101z"/></svg></a>
+                    <a href="https://wa.me/34625629981" target="_blank" class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center text-slate-500 hover:text-[#00a8a8] hover:border-[#00a8a8] transition-all"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.438 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-8 text-slate-200 uppercase text-[10px] tracking-[0.3em] text-left">Páginas</h4>
+                <ul class="space-y-4 text-slate-400 text-xs font-semibold tracking-widest text-left">
+                    <li><a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-[#00a8a8] transition-colors uppercase">Inicio</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('facial')" class="hover:text-[#00a8a8] transition-colors uppercase">Facial</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('corporal')" class="hover:text-[#00a8a8] transition-colors uppercase">Corporal</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('sedes')" class="hover:text-[#00a8a8] transition-colors uppercase">Sedes</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-8 text-slate-200 uppercase text-[10px] tracking-[0.3em] text-left">Contacto</h4>
+                <ul class="space-y-4 text-slate-400 text-xs font-semibold tracking-widest text-left">
+                    <li class="flex items-center gap-3">625 62 99 81</li>
+                    <li class="flex items-center gap-3 lowercase">info@stetia.com</li>
+                    <li class="text-slate-500 font-light mt-4 italic">Lunes a Viernes<br>10:00 - 20:00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto border-t border-slate-800 pt-4 mt-6 text-[10px] text-slate-600 uppercase tracking-[0.3em] font-bold text-left">
+            &copy; 2026 STETIA. Excelencia en Medicina Estética.
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            const activePage = document.getElementById(pageId);
+            if(activePage) {
+                activePage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+
+    <!-- n8n Chat Widget (Oficial) -->
+    <script type="module">
+      import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+      createChat({
+        webhookUrl: "https://n8n.agentbooster.ai/webhook/3f8ce36e-629c-4b57-94cf-e777626aaa2b/chat",
+        initialMessages: ["Hola 👋😊\nMi nombre es Stefi y soy la asistente IA de Stetia.\n¿En qué puedo ayudarte hoy?"],
+        i18n: { en: { title: "Stetia Assistant", subtitle: "Online support", getStarted: "Start chat", inputPlaceholder: "Type your message here…" } },
+        defaultLanguage: "en"
+      });
+    </script>
+</body>
+</html>
